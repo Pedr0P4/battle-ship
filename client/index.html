@@ -1,14 +1,106 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
-  </head>
-  <body>
-    <div id="app">
-        <h1 class="text-2xl text-amber-800">teste</h1>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha Naval</title>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center">
+
+  <div id="app-container" class="bg-slate-800 p-8 rounded-xl shadow-2xl w-full max-w-md text-center border border-slate-700 transition-all duration-500">
+    <h1 class="text-4xl font-black mb-4 text-blue-400 uppercase tracking-widest">Battle ship</h1>
+
+    <div id="main-page" class="space-y-4">
+      <button
+          id="btn-create-room"
+          class="w-full bg-blue-600 hover:bg-blue-500 hover:cursor-pointer
+          text-white font-bold py-3 px-4 rounded transition duration-200
+          shadow-lg shadow-blue-500/30">
+        Criar Nova Sala
+      </button>
+      <button
+          id="btn-enter-room"
+          class="w-full bg-slate-700 hover:bg-slate-600 hover:cursor-pointer
+          text-white font-bold py-3 px-4 rounded transition duration-200">
+        Entrar em Sala Existente
+      </button>
     </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+    <div id="view-create-room" class="hidden space-y-4">
+      <h2 class="text-xl font-bold text-slate-200">Sala Criada!</h2>
+      <p class="text-sm text-slate-400">Compartilhe o código abaixo com seu oponente:</p>
+
+      <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 my-4 flex items-center justify-center">
+        <span id="generated-code" class="text-4xl font-mono text-yellow-400 tracking-widest font-bold"></span>
+      </div>
+
+      <p class="text-sm text-blue-400 animate-pulse">Aguardando jogador 2 conectar...</p>
+
+      <button id="btn-exit-created" class="mt-6 text-sm text-slate-400 hover:text-white underline">
+        Cancelar e voltar
+      </button>
+    </div>
+
+    <div id="view-enter-room" class="hidden space-y-4">
+      <h2 class="text-xl font-bold text-slate-200">Entrar no Combate</h2>
+      <p class="text-sm text-slate-400">Digite o código da sala do seu oponente:</p>
+
+      <input
+          type="text"
+          id="code-input"
+          placeholder="Ex: X67S2"
+          maxlength="5"
+          class="w-full bg-slate-900 text-white text-center font-mono text-2xl py-3
+            rounded border border-slate-700 focus:border-blue-500 focus:outline-none
+            uppercase tracking-widest placeholder:text-slate-600 placeholder:tracking-normal">
+
+      <button
+          id="btn-enter-game"
+          class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3
+            px-4 rounded transition duration-200 shadow-lg shadow-emerald-500/30">
+        Participar da Batalha
+      </button>
+
+      <button id="btn-exit-enter" class="mt-4 text-sm text-slate-400 hover:text-white underline">
+        Voltar
+      </button>
+    </div>
+
+    <div id="view-game" class="hidden w-full max-w-4xl mx-auto space-y-6">
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 text-center shadow-lg">
+        <h2 id="game-status" class="text-2xl font-bold text-yellow-400">Fase de Preparação</h2>
+        <p id="game-instruction" class="text-slate-300 mt-1">Posicione sua esquadra no seu tabuleiro.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-8 justify-center items-center">
+
+            <div class="flex flex-col items-center">
+                <h3 class="text-lg font-bold text-blue-400 mb-2">Seu Mar</h3>
+                <div id="player-board" class="grid grid-cols-10 gap-1 bg-slate-700 p-2 rounded-lg shadow-inner shadow-black/50">
+                </div>
+                <button id="btn-ready" class="hidden mt-4 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded transition duration-200">
+                    Confirmar Posições
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <h3 class="text-lg font-bold text-red-400 mb-2">Mar Inimigo</h3>
+                <div class="relative">
+                    <div id="enemy-board" class="grid grid-cols-10 gap-1 bg-slate-700 p-2 rounded-lg shadow-inner shadow-black/50">
+                    </div>
+                    <div id="enemy-overlay" class="absolute inset-0 bg-slate-900/60 z-10 flex items-center justify-center rounded-lg">
+                        <span class="text-slate-300 font-bold bg-slate-800 px-3 py-1 rounded text-center">Aguardando<br>Início</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
